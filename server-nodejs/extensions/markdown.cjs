@@ -39,7 +39,9 @@ module.exports = function (app){
 
     // path resolver
     app.use('/', (req,res,next ) => {
-        if (0 === req.path.indexOf('/api/')) {
+        if (conf.unless.some(p => {
+            return 0 === req.path.indexOf(p);
+	})) {
             return next();
         }
         for (var route in conf.routes) {
@@ -78,9 +80,21 @@ module.exports = function (app){
                             }
                         }
                         var render = marked(data_processed.toString());
+
+                        var md = function (filename) {
+                            var path = filename;
+                            for (var route in conf.routes) {
+                                if (0 === req.path.indexOf(route)) {
+                                    path = filename.replace(route, conf.routes[route]);
+                                }
+                            }
+                            return marked(fs.readFileSync (path, 'utf8'));
+                        };
+
                         res.render(conf.template, {
                             title: conf.title.replace('%s', title),
                             path: req.path,
+                            md: md,
                             content: render });
                     }
                 });

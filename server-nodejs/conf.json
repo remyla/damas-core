@@ -70,6 +70,7 @@
             "conf": {
                 "template": "pages/markdown.ejs",
                 "title": "%s - damas-core",
+		"unless": ["/api/", "/cli/damas", "/LICENSE"],
                 "routes": {
                     "/": "../"
                 }
