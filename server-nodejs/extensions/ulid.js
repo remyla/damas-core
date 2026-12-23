@@ -21,6 +21,9 @@ module.exports = function (app) {
             if(typeof nodes[i]._id === 'string'){
                 nodes[i]._id = nodes[i]._id.replace(pattern, ULID.ulid());
             }
+            if('undefined' === typeof nodes[i]._id){
+                nodes[i]._id = ULID.ulid();
+            }
         }
         this.next();
     });
