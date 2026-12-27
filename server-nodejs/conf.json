@@ -95,6 +95,24 @@
 
                 }
             }
+        },
+        "graph": {
+            "enable": true,
+            "path": "./extensions/graph.js",
+            "conf": {
+		"multigraphs": true
+            }
+        },
+        "socketio": {
+            "enable": true,
+            "path": "./extensions/socketio.js",
+            "conf": {
+                "fullObjects": false
+            }
+        },
+        "prototype": {
+            "enable": true,
+            "path": "./extensions/prototype.js"
         }
     }
 }
