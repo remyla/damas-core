@@ -5,10 +5,38 @@
 		<%- include('../partials/head') %>
 	</head>
 	<body>
-		<%- include('../partials/header') %>
+		<header>
+			<div>
+			<pre style="text-align: left; display: inline-block; margin:0 ; padding: 0; overflow: hidden; background-color: transparent; color: #364e64">
+     _
+  __| | __ _ _ __ ___   __ _ ___        ___ ___  _ __ ___
+ / _` |/ _` | '_ ` _ \ / _` / __|_____ / __/ _ \| '__/ _ \
+| (_| | (_| | | | | | | (_| \__ \_____| (_| (_) | | |  __/
+ \__,_|\__,_|_| |_| |_|\__,_|___/      \___\___/|_|  \___|
+     data  management  system
+			</pre>
+			<!--
+			<br/>
+			<a id="server" href="/">
+				damas-core API
+			</a>
+			-->
+			</div>
+			<a href="https://github.com/remyla/damas-core" class="forkme">Fork me on GitHub</a>
+		</header>
+		<aside class="nomobile">
+			<%- md('/docs/toc.md') %>
+		</aside>
 		<main>
+			<details class="mobileonly">
+				<summary>Table of contents</summary>
+				<%- md('/docs/toc.md') %>
+			</details>
 			<%- content %>
 		</main>
-		<%- include('../partials/footer') %>
+                <footer>
+			&copy; 2015-2026 Remy Lalanne.
+                </footer>
+		<div id="snackbar"></div>
 	</body>
 </html>

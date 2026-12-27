@@ -10,7 +10,7 @@ You can directly use it without installing it system-wide. To install the comman
 sudo cp damas /usr/bin
 ```
 
-# Manual page
+# Manual page {#man}
 
 ```
 NAME

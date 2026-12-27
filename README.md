@@ -1,31 +1,25 @@
-damas-core ![Licence](https://img.shields.io/github/license/remyla/damas-core) ![GitHub release (latest by date)](https://img.shields.io/github/v/release/remyla/damas-core) ![Docker Pulls](https://img.shields.io/docker/pulls/primcode/damas-core) ![Docker Image Size (latest by date)](https://img.shields.io/docker/image-size/primcode/damas-core)
-==========
-```
-     _
-  __| | __ _ _ __ ___   __ _ ___        ___ ___  _ __ ___
- / _` |/ _` | '_ ` _ \ / _` / __|_____ / __/ _ \| '__/ _ \
-| (_| | (_| | | | | | | (_| \__ \_____| (_| (_) | | |  __/
- \__,_|\__,_|_| |_| |_|\__,_|___/      \___\___/|_|  \___|
-      data management system                  core
-```
-damas-core is a web service back-end programmed in NodeJS. Its main features are&nbsp;:
+![Licence](https://img.shields.io/github/license/remyla/damas-core) ![GitHub release (latest by date)](https://img.shields.io/github/v/release/remyla/damas-core) ![Docker Pulls](https://img.shields.io/docker/pulls/primcode/damas-core) ![Docker Image Size (latest by date)](https://img.shields.io/docker/image-size/primcode/damas-core)
 
-* [JSON database model](docs/4-Specifications.md) with graph capabilities
-* [Multi-user](docs/Authentication.md)
+damas-core is a web service component programmed in NodeJS. Its main features are&nbsp;:
+
+* [JSON Data structures](docs/Data-Structures.md) with graphs, prototypes
+* [REST API](docs/3-API-Reference.md) for [Python](py/), [Javascript](js/) and [command line](cli/)
+* [Multi-user](docs/Authentication.md) with permission management
+* [event API](docs/Event-API.md)
 * [Server extensions](server-nodejs/extensions/)
-* [Client API for Python, Javascript](docs/3-API-Reference.md), [command line](cli/) and [events](docs/Event-API.md)
 
-[CHANGELOG](CHANGELOG.md)
+[CHANGELOG](CHANGELOG.md) [Specification of HTTP Operations](docs/4-Specifications.md)
 
-# Usage
-## Run using Docker
-Copy the files [/docker/compose.yaml](/docker/compose.yaml), [/docker/damas.json](/docker/damas.json) and [/docker/nginx.conf](/docker/nginx.conf) from this repository and run:
+# Usage {#usage}
+## Run a new server {#install}
+### Using Docker {#docker}
+Copy the files [compose.yaml](/docker/compose.yaml), [damas.json](/docker/damas.json) and [nginx.conf](/docker/nginx.conf) located in the `docker/` directory in this repository and run:
 ```
 docker compose up
 ```
-Then in a web browser, open `http://localhost`.
+Then in a web browser on the same machine, open `http://localhost`.
 
-##  Run from Sources
+###  From sources {#nodejs}
 Clone this repository and run:
 ```
 cd server-nodejs
@@ -36,14 +30,19 @@ npm install
 # run server
 node .
 ```
-Then in a web browser, open `http://localhost:8090`.
+Then in a web browser on the same machine, open `http://localhost:8090`.
 
 Read the [Installation](docs/1-Installation.md) for more details and to configure your server for your needs.
 
-# Demo
-A public demo server is available at https://demo.damas.io
+## Connect to a server {#connect}
+Read the [Connect page](docs/2-Connect.md) to connect clients to a running server using the REST API.
 
-# Directory Structure
+Read the [event API](docs/Event-API.md) to listen to the events of a running server using Socket.IO.
+
+# Demo {#demo}
+A public demo server is available at https://damas.io
+
+# Directory Structure {#directory}
 
 <pre class="html">
 📁 damas-core/
@@ -65,7 +64,7 @@ A public demo server is available at https://demo.damas.io
 └── 📜 README.md           this file
 </pre>
 
-# Contributors
+# Contributors {#contributors}
 Remy Lalanne - Project lead  
 Thibault Allard  
 Julie Aresu  
@@ -84,8 +83,8 @@ Quentin Villecroze
 
 See [Contributing](docs/Contributing.md) for coding conventions and unit testing.
 
-# Context
-`damas-core` is originaly created by [PRIMCODE](http://primcode.com) to support the production of 3D animated feature films and TV series as a digital asset manager and a universal meta data indexer (to index files, tasks, users etc) and was released as libre software in 2015 under the GNU GPLv3 license. Here is a chronology of the animated movies and TV series made using it:
+# Context {#context}
+`damas` is originaly created by [PRIMCODE](http://primcode.com) to support the production of 3D animated feature films and TV series as a digital asset manager and a universal meta data indexer (to index files, tasks, users etc) and its core was released as libre software in 2015 under the GNU GPLv3 license. Here is a chronology of some animated movies and TV series which used it:
 - Igor - 2008 - [IMDb⤴](https://www.imdb.com/title/tt0465502/) [Wikipedia⤴](https://en.wikipedia.org/wiki/Igor_(film))
 - Tatonka - 2010-2011 [IMDb⤴](https://www.imdb.com/title/tt4446740/) [Wikipedia⤴](https://en.wikipedia.org/wiki/Tales_of_Tatonka)
 - A Monster in Paris - 2011 - [IMDb⤴](https://www.imdb.com/title/tt0961097/) [Wikipedia⤴](https://en.wikipedia.org/wiki/A_Monster_in_Paris)
@@ -108,8 +107,9 @@ See [Contributing](docs/Contributing.md) for coding conventions and unit testing
 - Angelo dans la forêt mystérieuse - 2024 - [IMDb⤴](https://www.imdb.com/title/tt23448260/) [Wikipedia fr⤴](https://fr.wikipedia.org/wiki/Angelo_dans_la_for%C3%AAt_myst%C3%A9rieuse)
 - Stitch Head - 2025 - [IMDb⤴](https://www.imdb.com/title/tt26720001/) [Wikipedia⤴](https://en.wikipedia.org/wiki/Stitch_Head)
 - Les Légendaires - 2025 [IMDb⤴](https://www.imdb.com/title/tt35659725/) [Wikipedia fr⤴](https://fr.wikipedia.org/wiki/Les_L%C3%A9gendaires_(film))
+- 20 allée de la danse - 2026 [IMDb⤴](https://www.imdb.com/title/tt45186356/)
 
-# Related Links
+# Related Links {#links}
 http://damas-software.org is a website which presents the projects related to damas-core  
 https://syncplanet.io is a Saas using damas-core as backend  
 https://hub.docker.com/r/primcode/damas-core the ready-to-install docker images  
@@ -118,7 +118,7 @@ https://github.com/PRIMCODE/damas-flow is an interface to make directed graphs o
 https://github.com/PRIMCODE/damas-dashboard is a web control center and admin interface to index files, in production but not packaged for distribution. Get in touch if interested  
 http://primcode.com PRIMCODE is the company behind the development, the distribution and the maintenance of damas-core
 
-# License
+# License {#license}
 GPL License(GPLV3)
 
 Copyright(c) 2026 Remy Lalanne (remy at primcode dot com)

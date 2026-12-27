@@ -4,12 +4,12 @@ Programming Interface
 The damas-core API is available for Python, Javascript and the command line.
 Read the [connect page](2-Connect.md) to setup a client environment.
 
-A demo server is available at https://demo.damas.io.
+A demo server is available at https://damas.io.
 
 The implemented methods, parameters and responses follow the [specification](4-Specifications.md).
 
-# Methods
-## Generic CRUD Functions
+# Methods {#methods}
+## CRUD {#crud}
 Create, retrieve, update, delete elements (any nodes and edges).
 - [create](#create) - insert new element(s)
 - [read](#read) - retrieve element(s) using identifiers
@@ -17,26 +17,29 @@ Create, retrieve, update, delete elements (any nodes and edges).
 - [upsert](#upsert) - create or modify element(s)
 - [delete](#delete) - delete element(s)
 
-## User Authentication Functions
+## Search Queries {#search-methods}
+Retrieve elements with more sophisticated methods.
+- [search](#search) - find elements matching a query string
+- [search_one](#search_one) - find first element matching a query string
+- [search_mongo](#search_mongo) - (if MongoDB is the back-end) find elements using a MongoDB query object
+
+## Graph Methods {#auth}
+- [graph_backwards](#graph_backwards) - retrieve the connected edges and nodes, in reverse (recursive)
+- [graph_forwards](#graph_forwards) - retrieve the connected edges and nodes, following the edges direction (recursive)
+
+See [graph data structure documentation](Data-Structures.md#graphs) and the [graph extension](/server-nodejs/extensions/#graph).
+
+## User Authentication {#auth}
 Defined in the JWT extension.
 - [createToken](#createToken)- request an authentication token from the server
 - [signIn](#signIn)- request a token from the server and use it for further requests
-- [signOut](#signOut) - revoke a token
+- [signOut](#signOut) - forget the locally used token
 - [verify](#verify) - ask the server for the authentication status and user
 
-## Search queries
-Retrieve elements with more sophisticated methods.
-- [graph](#graph) - retrieve connected edges and nodes (recursive) (deprecated)
-- [graph_backwards](#graph_backwards) - retrieve the connected edges and nodes, in reverse (recursive)
-- [graph_forwards](#graph_forwards) - retrieve the connected edges and nodes, following the edges direction (recursive)
-- [search](#search) - find elements matching a query string
-- [search_one](#search_one) - find first element matching a query string
-- [search_mongo](#search_mongo) - find elements using a MongoDB query object (if MongoDB is the back-end)
 
+# Implementation-specific Notes {#notes}
 
-# Implementation-specific Notes
-
-## Status per Language
+## Status per Language {#implementation}
 Function |JS | Python | CLI
 -|-  | -      | -
 [create](#create)|✓|✓|✓
@@ -58,7 +61,7 @@ Function |JS | Python | CLI
 `✓` = implemented
 `*` = deprecated
 
-## JSON-Python Object Correspondence Table
+## JSON-Python Object Correspondence Table {#python}
 The Python module exposes the JSON data using the Python built-in types.
 
 JSON   | Python
@@ -69,12 +72,12 @@ null   | None
 true   | True
 false  | False
 
-## Synchronous / Asynchronous calls
+## Synchronous / Asynchronous calls {#async}
 The JavaScript module supports both synchronous and asynchronous requests: if an optional callback argument is provided, the request is ran asynchronously and the response is given as argument to the specified callback. If the callback is not provided, the request is made synchronously and the return value holds the response.
 
 The Python API uses synchronous requests only (a bit of work is required to make them async ready). 
 
-# Objects and Types
+# Elements and Types {#objects}
 The elements are described as key/value pairs using [JSON](https://json.org/):
 ```json
 {
@@ -84,10 +87,10 @@ The elements are described as key/value pairs using [JSON](https://json.org/):
     "string":"hello world"
 }
 ```
-The elements are identified using unique identifiers stored in the reserved `_id` key. If the `_id` key is not provided at creation, a default unique value for `_id` is assigned. The [ulid extension](../server-nodejs/extensions/#ulid) generates Universally Unique Lexicographically Sortable Identifiers and let you customize the identifiers using patterns.
+The elements are identified using unique identifiers stored in the reserved **_id** key. If the **_id** key is not provided at creation, a default unique value for **_id** is assigned. The [ulid extension](../server-nodejs/extensions/#ulid) generates Universally Unique Lexicographically Sortable Identifiers and let you customize the identifiers using patterns.
 
-## Types
-The elements are loosely typed: it is up to the model from the layer above to decide how and if some elements are typed. For example, the users, defined in the jwt authentication extension, are described as elements wearing some reserved keys: `username`, `password`, `class` plus optional keys.
+## Types {#types}
+The elements are loosely typed: it is up to the model from the layer above to decide how and if some elements are typed. For example, the users, defined in the jwt authentication extension, are described as elements wearing some reserved keys: **username**, **password**, **class** plus optional keys.
 ```js
 {
     "class": "user",
@@ -109,18 +112,11 @@ The user elements are defined and used in the [jwt authentication extension](../
 - `write` *
 -->
 
-## Graph Edges
-The edges (the directed links between nodes) are objects as nodes, wearing key/values, with the reserved keys `src_id` and `tgt_id` referring to the `_id` of the nodes to link.
+## Object Structures {#edges}
 
-```js
-{
-    "_id": "lnk_01G0J7150FYJMCSPK118YGXB56",
-    "src_id": "<sourcenode_id>",
-    "tgt_id": "<targetnode_id>"
-}
-```
+The objects can be arranged in [data structures](Data-Structures.md).
 
-# Functions list
+# Functions list {#functions}
 A set of generic CRUD functions is provided to create, read, modify and delete elements:
 ## create {#create}
 Create element(s) in the database. Elements have an `_id` key being their unique identifier in the database. This key can be specified during creation, but can't be updated afterwards without first deleting the element. The server may add some other arbitrary keys (like `author`, `time` at creation) depending on its configuration.
@@ -518,7 +514,7 @@ graph_backwards ( identifiers, depth, [, callback] )
 ### examples
 Javascript
 ```js
-// retrieve the graph of an object users an array containing the elements (nodes and edges)
+// retrieve the graph of a user as an array of elements (nodes and edges)
 damas.graph_backwards("usr_marion");
 ```
 
@@ -547,27 +543,10 @@ damas.graph_backwards("usr_marion", 0, g => {
 })
 ```
 
-## graph {#graph}
-Recursively get all source nodes and edges connected to the specified node (deprecated, use equivalent graph_backwards instead)
-```js
-graph ( identifiers, [, callback] )
-```
-### parameters
-* `identifiers` {string | array} : identifier(s) string(s) to read
-* `callback` {function} _(js only, optional)_ : if specified, the request is made asynchronous
-### return values
-* @returns {Array} array of elements
-### examples
-Javascript
-```js
-// retrieve graph as an array containing the elements (nodes and edges)
-damas.graph("55687e68e040af7047ee1a53");
-```
-
 <!--
 
-## version {#version}
-### version( `id`, `keys` [, `callback`] )
+ ## version {#version}
+ ### version( `id`, `keys` [, `callback`] )
 
 Insert a new file as a new version of an existing asset, wearing the specified keys.
 
@@ -586,7 +565,7 @@ Insert a new file as a new version of an existing asset, wearing the specified k
 {u'comment': u'added requested elements and cleaned', u'author': u'demo', u'#parent': u'5601542f690375ccae0c1a3b', u'file': "/project/files/scene-150925121320.ma", u'time': 1443174266343, u'_id': u'5605177ad8b454a87e771b65'}
 ```
 
-## link {#link}
+ ## link {#link}
 ### link( `target`, `sources`, `keys` [, `callback`] )
 Create edges from the sources files to the target file wearing the specified keys. The sources and the target are specified as pathes to the corresponding files.
 ```py
@@ -594,24 +573,24 @@ Create edges from the sources files to the target file wearing the specified key
 project.link("/bbb/production/chars/bird.blend",["/bbb/production/chars/textures/butterflywings.png","/bbb/production/chars/textures/bird_eye.png"],{"link_type":"texture"})
 ```
 
-## Trees, based on a #parent key
+ ## Trees, based on a #parent key
 
 - damas.ancestors( id )
 - damas.children( id )
 - damas.move( id, target )
 
-## Version control
+ ## Version control
 
-### damas.backup( id )
+ ### damas.backup( id )
 Copy the current version to backup folder, preserving mtime
 * @param {Integer} $id the asset
 
-### damas.increment( id )
+ ### damas.increment( id )
 Increment the asset after a successful backup and commit sequence
 * @param {String} asset node index
 * @param {String} user message for the new version
 
-## upload
+ ## upload
 Process the file upload
 * @param {String} $id the asset
 * @param {String} $path the path of the uploaded file in the temporary folder

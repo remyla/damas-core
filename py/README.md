@@ -1,7 +1,7 @@
 Python API
 ==========
 
-# Install
+# Install Module {#install}
 
 1. Install the `requests` module:
 
@@ -17,7 +17,7 @@ apt install python-requests
 
 2. Get the [damas-core client module for Python](damas_client.py)
 
-# Start
+# Getting Started {#begin}
 In a Python console:
 
 <pre>
@@ -40,17 +40,17 @@ In a Python console:
 >>> project.create(<span class="arg">{"key1":"value1","key2":"value2"}</span>)
 {u'key2': u'value2', u'key1': u'value1', u'time': 1437469470133, u'_id': u'55ae0b1ed81e88357d77d0e9', u'author': u'xxx.xxx.xxx.xxx'}
 
-# search for this element using the key it is wearing
+<span class="comment"># search for this element using the key it is wearing</span>
 >>> project.search(<span class="arg">"key1:value1"</span>)
 [u'55ae0b1ed81e88357d77d0e9']
 
-# read the node index
+<span class="comment"># read the node index</span>
 >>> project.read(<span class="arg">'55ae0b1ed81e88357d77d0e9'</span>)
 [{u'key2': u'value2', u'key1': u'value1', u'time': 1437469470133, u'_id': u'55ae0b1ed81e88357d77d0e9', u'author': u'xxx.xxx.xxx.xxx'}]
 </pre>
 
 Visit the [API-Reference](../docs/3-API-Reference.md) for the documentation.
 
-# Additional Python ressources
+# Additional Python ressources {#more}
 
 [damas_socket.py](damas_socket.py) is a module to connect to a damas-core server using Socketio websockets. See [Event-API](../docs/Event-API.md).

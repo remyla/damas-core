@@ -3,14 +3,14 @@ Installation
 
 This page explains how to install a new server. If you need to connect to an existing server, you can directly read the [Connect Guide](2-Connect).
 
-# Run using Docker
+# Run using Docker {#docker}
 
-Copy the files [/docker/compose.yaml](/docker/compose.yaml), [/docker/damas.json](/docker/damas.json) and [/docker/nginx.conf](/docker/nginx.conf) from this repository and run:
+Copy the files [compose.yaml](/docker/compose.yaml), [damas.json](/docker/damas.json) and [nginx.conf](/docker/nginx.conf) located in the `docker/` directory in this repository and run:
 
 ```
 docker compose up
 ```
-Then in a web browser, open `http://localhost`
+Then in a web browser on the same machine, open `http://localhost`.
 
 Add the `-d` (detach) option to the command above to keep the servers running after closing the console. To stop the server and remove the containers, run:
 ```shell
@@ -31,16 +31,18 @@ The runtime docker server directory structure looks like this:
 The `db/`, `extensions/` and `www/` directories will be created at first launch is they don't exist. The directory `/etc/letsencrypt` of the host is mounted so the nginx container can see the certificates available on your host machine.
 
 
-# Run from sources
-Run the server from the sources (without docker):
+# Run from sources {#nodejs}
+Clone this repository and run:
 ```
 cd server-nodejs
+
 # install the dependencies
 npm install
+
 # run server
 node .
 ```
-Then in a web browser, open `http://localhost:8090`
+Then in a web browser on the same machine, open `http://localhost:8090`
 
 You can specify some environment variables:
 ```sh
@@ -75,14 +77,14 @@ The server reads its configuration from `docker/damas.json` or `server-nodejs/co
 }
 ```
 The configuration is divided into sections:
-* `authorMode`: if enabled the users are able to edit the nodes created by them
-* `db`: which Database Management System to use. Available values: `debug`, `mongodb6`, `mongodb` (legacy)
-* `mongodb6`: MongoDB options. Keep the default values to use a database located on the same machine
-* `extensions`: modules list to extend the core. See the [available extensions](../server-nodejs/extensions/).
+* **authorMode**: if enabled the unpriviledged users are able to edit the nodes created by them
+* **db**: which Database Management System to use. Available values: `debug`, `mongodb6`, `mongodb` (legacy)
+* **mongodb6**: MongoDB options. Keep the default values to use a database located on the same machine
+* **extensions**: modules list to extend the core. See the [available extensions](../server-nodejs/extensions/).
 
 Read about the [JWT extension](../server-nodejs/extensions/#jwt) to configure a user authentication system according to your needs.
 
-#  Next steps
+#  Next steps {#next}
 Now that you have a running server you can read the [Connect Guide](2-Connect.md) to setup a client environment with Python, JavaScript or Shell, and read the [API Reference](3-API-Reference.md).
 
 In case you encounter some difficulties during the installation process you could create an issue describing the problem in this repository and we will try to solve it.

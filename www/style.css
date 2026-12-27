@@ -37,11 +37,47 @@ span.arg {
 .forkme {
 	position: absolute; top: 0; right: 0;
 	transform: rotate(45deg) translate(10ex);
-	background-color: #364e64;
+	background-color: #364e64dd;
 	width: 30ex;
 	text-align: center;
 	color: white;
 }
+
+#snackbar {
+  visibility: hidden;
+  padding: 0 3ex 0 3ex;
+  padding: 1ex;
+  text-align: center;
+  position: fixed;
+  z-index: 1;
+  bottom: 3em;
+  left: 3em;
+  right: 3em;
+  background: #364e64;
+  color: white;
+}
+#snackbar.show {
+  visibility: visible;
+  animation: fadein 0.5s, fadeout 0.6s 2.5s;
+}
+#snackbar.noanimation {
+  animation: none !important;
+  bottom: 0 !important;
+}
+
+
+
+/* Animations to fade the snackbar in and out */
+@keyframes fadein {
+  from {bottom: 0; opacity: 0;}
+  to {bottom: 3em; opacity: 1;}
+}
+
+@keyframes fadeout {
+  from {bottom: 3em; opacity: 1;}
+  to {bottom: 6em; opacity: 0;}
+}
+
 
 /*
  * Added for inline markdown doc
@@ -95,6 +131,47 @@ h1, h2, hr {
 @media screen and (max-width:800px){
 	body {
 		margin: 1ex;
+	}
+	aside {
+		display: none;
+	}
+}
+
+@media screen and (min-width:800px){
+	body {
+		display: grid;
+		max-width: 1200px;
+		grid-template-columns: auto 1fr;
+	}
+	.mobileonly {
+		display: none;
+	}
+	header {
+		grid-row-start: 1;
+		grid-column-start: 1;
+		grid-column-end: span 2;
+	}
+	aside {
+		grid-row-start: 2;
+		grid-column-start: 1;
+		padding-right: 1ex;
+	}
+	main {
+		grid-row-start: 2;
+		grid-column-start: 2;
+		overflow: auto;
+	}
+	footer {
+		grid-row-start: 3;
+		grid-column-start: 1;
+		grid-column-end: span 2;
+	}
+	aside > ul {
+		margin: 0;
+		padding: 0;
+	}
+	main > *:first {
+		margin-top: 0;
 	}
 }
 /*

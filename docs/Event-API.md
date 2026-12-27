@@ -1,14 +1,16 @@
 Event API
 =========
 
-The events fired by a damas-core server can be listened by an external process using [socket.io](https://socket.io/).
+The events fired by a damas-core server can be listened by an external process using [Socket.IO ⤴️](https://socket.io/).
 
 For the internal API specifications, and how it was implemented, please see [pull #112](https://github.com/remyla/damas-core/pull/112#issuecomment-218803699).
 
 We provide three events:
-- `create`
-- `update`
-- `remove` (delete)
+- **create**
+- **update**
+- **remove**
+
+The events are triggered after successful **create** **update** **upsert** **delete** operations.
 
 # Javascript
 

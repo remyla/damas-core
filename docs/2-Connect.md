@@ -1,9 +1,9 @@
 Connect
 =======
-This page explains how to connect to an existing server. You can use the public server https://demo.damas.io to test connecting the clients. Read the [Installation Guide](1-Installation) to setup a new server.
+This page explains how to connect to an existing damas-core server using the client API for the different available environments. You can test connecting your clients to the [https://damas.io public server](https://damas.io), and read the [installation guide](1-Installation) to setup a new server.
 
-# Python
-Visit [/py](/py) on this server or https://demo.damas.io/py/ to get some instructions about how to connect to the demo server using python or follow the instructions below.
+# Python {#python}
+Visit [/py/](/py/) on this server or https://damas.io/py/ to get some instructions about how to connect to the demo server using python or follow the instructions below.
 
 `damas_client.py` is a module containing the damas-core client API for Python. It is located under `/py/damas_client.py` in the damas-core repository. It depends on the `requests` module. On a Debian operating system you can install the `request` module using this command line:
 ```sh
@@ -36,12 +36,13 @@ Then connect to a running server and start working with the nodes:
 ```
 
 
-# Javascript
-https://demo.damas.io/js/ has the Javascript damas-core client API loaded and ready to try it with the demo server using a web browser.
+# Javascript {#js}
+The [/js/damas.js](/js/damas.js) in this repository is an AMD module containing the client API for Javascript. This module can be loaded in various environments.
 
-`/js/damas.js` in the damas-core repository is an AMD module containing the client API for Javascript. This module can be loaded in various environments.
+You can use a web browser to visit the [Javascript-ready HTML page on this instance](/js/), or on the [demo server](https://damas.io/js/) and follow the instructions to start interacting with the damas-core API and the JSON data of the respective server.
 
-## In HTML Documents
+
+## In HTML Documents {#html}
 Include the library from a HTML document
 ```html
 <html>
@@ -58,7 +59,7 @@ Include the library from a HTML document
 ```
 > damas.server is set to an empty string if your page is directly served by damas-core
 
-## Using requireJS
+## Using requireJS {#jsmodule}
 ```js
 require('damas.js');
 damas.server = ''; // the server is on the localhost
@@ -77,10 +78,10 @@ npm install xmlhttprequest
 Also, CustomEvent is used in this module. Comment the 2 lines invoking CustomEvent if needed under NodeJS. This module would become a ready-to-use npm module if we get more clients using NodeJS.  
 
 
-# Command-line Interface
+# Command-line Interface {#cli}
 https://demo.damas.io/cli/ gives explanations about the bash client and how to try it with the demo server.
 
-## Install the `damas` command on your system
+## Install the command on your system {#usrbin}
 Install from this repository:
 ```sh
 cp cli/damas /usr/bin/damas
@@ -98,7 +99,7 @@ The manual page of the command can be found at https://demo.damas.io/cli/ or in 
 
 If the server requires authentication (the demo server has no authentication) you can use `damas signin <username> <password>` command to get a token which is stored in `/tmp/damas-<username>'. Only root and you can read it and it is removed whenever the system reboots
 
-# Next steps
+# Next steps {#next}
 Now that you have a running server and client environments you could continue reading the [API Reference](3-API-Reference) and the [Specifications](4-Specifications).
 
 If you encounter any difficulty you could create an issue describing the problem in this repository and we will try to solve it.

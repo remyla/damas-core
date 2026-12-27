@@ -33,39 +33,37 @@
 	}
 </script>
 <script type="text/javascript" src="/js/damas.js"></script>
-
 <script type="text/javascript" src="/node_modules/socket.io-client/dist/socket.io.min.js"></script>
 <script>
-  const url = location.protocol + '//' + location.host;
-  console.log(url);
-  const socket = io(url);
+const url = location.protocol + '//' + location.host;
+const socket = io(url);
 
 socket.on("connect", () => {
-  console.log("connect "+socket.id);
+	console.log("socket connected "+socket.id);
 });
 socket.on("disconnect", () => {
-  console.log('disconnect');
+	console.log('socket disconnected');
 });
 
 socket.on("create", ( ids ) => {
 	console.log('create');
 	console.log(ids);
 	snack('create ' + ids);
-	showMessage('create', ids);
+	//showMessage('create', ids);
 });
 
 socket.on("update", ( ids ) => {
 	console.log('update');
 	console.log(ids);
 	snack('update ' + ids);
-	showMessage('update', ids);
+	//showMessage('update', ids);
 });
 
 socket.on("remove", ( ids ) => {
 	console.log('remove');
 	console.log(ids);
 	snack('remove ' + ids);
-	showMessage('remove', ids);
+	//showMessage('remove', ids);
 });
 
 function showMessage(name, data) {

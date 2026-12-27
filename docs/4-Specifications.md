@@ -3,7 +3,7 @@ Specifications
 
 The damas-core clients and servers communicate using the [JSON data-interchange format](http://json.org) over [HTTP](https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol), with a REST architecture and basic CRUD operations. A damas-core server can provide additional operations defined in the [extensions](../server-nodejs/extensions/) that are [loaded at startup](1-Installation.md#configure).
 
-# Set of operations
+# Set of operations {#operations}
 
 |PATH|METHOD|PARAMS|RESPONSE STATUS CODE|
 |---|-----|--|-|
@@ -13,22 +13,23 @@ The damas-core clients and servers communicate using the [JSON data-interchange 
 | [/api/update/](#update)                   | PUT       | JSON       | 200, 207, 400, 403, 404, 500 |
 | [/api/upsert/](#upsert)                   | POST      | JSON       | 200, 400, 403, 500 |
 | [/api/delete/](#delete)                   | DELETE    | JSON       | 200, 207, 400, 404, 500 |
-| <br/>JWT 🧩 ||
-| [/api/createToken/](#createToken)         | POST      | JSON       | 200 |
-| [/api/signIn/](#signIn)                   | POST      | FORM       | 200, 401, 404 |
-| [/api/verify/](#verify)                   | GET       | -          | 200, 401 |
 | <br/>SEARCH ||
-| [/api/graph/](#graph) ⚠️                   | GET       | URL        | 200, 207, 400, 404, 500 |
-| [/api/graph_backwards/](#graph_backwards) | GET       | URL        | 200, 207, 400, 404, 500 |
-| [/api/graph_forwards/](#graph_forwards)   | GET       | URL        | 200, 207, 400, 404, 500 |
 | [/api/search/](#search)                   | GET       | URL        | 200, 400, 500 |
 | [/api/search_one/](#search_one)           | GET       | URL        | 200, 400, 500 |
 | [/api/search_mongo/](#search_mongo)       | POST      | JSON       | 200, 500, 501 |
+| <br/>🧩 JWT ||
+| [/api/createToken/](#createToken)         | POST      | JSON       | 200 |
+| [/api/signIn/](#signIn)                   | POST      | FORM       | 200, 401, 404 |
+| [/api/verify/](#verify)                   | GET       | -          | 200, 401 |
+| <br/>🧩 graph ||
+| [/api/graph/](#graph) ⚠️                   | GET       | URL        | 200, 207, 400, 404, 500 |
+| [/api/graph_backwards/](#graph_backwards) | GET       | URL        | 200, 207, 400, 404, 500 |
+| [/api/graph_forwards/](#graph_forwards)   | GET       | URL        | 200, 207, 400, 404, 500 |
 
-🧩 The JWT operations are defined in the [JWT extension](../server-nodejs/extensions/#jwt) for the [user authentication mecanism](Authentication.md)  
+🧩 The JWT and graph operations are defined as [extensions](../server-nodejs/extensions/README.md)  
 ⚠️ Deprecated operation (see replacement in the operation's details)
 
-# Details
+# Details {#details}
 ## create {#create}
 Insert new element(s) in the database. The elements have an `_id` key being their unique string identifier in the database. This key can be specified during creation, but can't be updated afterwards without first deleting the element. If it is not provided, it will be set with a default unique identifier string. The server may add some other arbitrary keys (like `author`, `time`) at creation depending on its configuration. To create multiple elements you can provide an array of objects as input and also provide an array of strings as `_id` keys that will be unfolded at creation time.
 

@@ -37,6 +37,14 @@ Some keys can be added to users elements by the server, depending on its configu
 ## Passwords
 The users' passwords are stored in the database under a `password` key for each user element. The passwords are stored as encoded strings, using the `sha1` or `md5` hash algorithms. You can specify the preferred algorithm in `extensions.jwt.passwordHashAlgorithm`. The algorithm is automatically detected at signIn (using the hash length) so a mix of methods could exist in the database (this is useful to migrate or merge multiple user databases that use different hash algorithms).
 
+
+To create a new user using the command line interface:
+```sh
+$ echo -n "yourpassword" | sha1sum
+327156ab287c6aa52c8670e13163fc1bf660add4  -
+$ damas create '{"username":"yourusername", "password":"327156ab287c6aa52c8670e13163fc1bf660add4", "class":"admin"}'
+```
+
 To create a new user using Python:
 ```python
 import damas
