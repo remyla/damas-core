@@ -109,20 +109,22 @@ module.exports = function (app, routes) {
             return httpStatus(res, 400, 'Read');
         }
 
-        db.read(ids, function (error, doc) {
+        db.read(ids, function (error, elements) {
             if (error) {
                 return httpStatus(res, 500, 'Read');
             }
-            var response = getMultipleResponse(doc);
-            if (response.fail) {
-                httpStatus(res, 404, 'Read');
-            } else if (response.partial) {
-                httpStatus(res, 207, doc);
-            } else if (1 === doc.length && !isArray(req)) {
-                httpStatus(res, 200, doc[0]);
-            } else {
-                httpStatus(res, 200, doc);
-            }
+            events.fire('post-read', elements).then(function (data) {
+                var response = getMultipleResponse(elements);
+                if (response.fail) {
+                    httpStatus(res, 404, 'Read');
+                } else if (response.partial) {
+                    httpStatus(res, 207, elements);
+                } else if (1 === elements.length && !isArray(req)) {
+                    httpStatus(res, 200, elements[0]);
+                } else {
+                    httpStatus(res, 200, elements);
+                }
+            });
         });
     }; // read()
 
@@ -309,101 +311,6 @@ module.exports = function (app, routes) {
     }; // deleteNode()
 
     /*
-     * graph()
-     *
-     * Method: GET
-     * URI: /api/graph/
-     *
-     * Retrieve the graph of nodes by following the links targeting them
-     *
-     * HTTP status codes:
-     * - 200: OK (graph retrieved)
-     * - 207: Multi-Status (some nodes do not exist)
-     * - 400: Bad request (not formatted correctly)
-     * - 404: Not Found (all the nodes do not exist)
-     * - 500: Internal Server Error (could not access the database)
-     */
-    graph = function (req, res) {
-        var depth = req.params.depth || 0;
-        var ids = getRequestIds(req);
-        if (!ids) {
-            return httpStatus(res, 400, 'Graph');
-        }
-
-        db.graph(ids, depth, function (error, nodes) {
-            if (error) {
-                return httpStatus(res, 500, 'Graph');
-            }
-            var response = getMultipleResponse(nodes);
-            if (response.fail) {
-                httpStatus(res, 404, 'Graph');
-            } else if (response.partial) {
-                httpStatus(res, 207, nodes);
-            } else {
-                httpStatus(res, 200, nodes); // Always send an array for graph
-            }
-        });
-    }; // graph()
-
-    /*
-     * graph_backwards()
-     *
-     * Method: GET
-     * URI: /api/graph_backwards/
-     *
-     * Retrieve the graph of nodes by following the links targeting them
-     *
-     * HTTP status codes:
-     * - 200: OK (graph retrieved)
-     * - 207: Multi-Status (some nodes do not exist)
-     * - 400: Bad request (not formatted correctly)
-     * - 404: Not Found (all the nodes do not exist)
-     * - 500: Internal Server Error (could not access the database)
-     */
-    graph_backwards = function (req, res) {
-        var depth = req.params.depth || 0;
-        var ids = getRequestIds(req);
-        if (!ids) {
-            return httpStatus(res, 400, 'Graph');
-        }
-
-        db.graph_backwards(ids, depth, function (error, nodes) {
-            if (error) {
-                return httpStatus(res, 500, 'Graph');
-            }
-            var response = getMultipleResponse(nodes);
-            if (response.fail) {
-                httpStatus(res, 404, 'Graph');
-            } else if (response.partial) {
-                httpStatus(res, 207, nodes);
-            } else {
-                httpStatus(res, 200, nodes); // Always send an array for graph
-            }
-        });
-    }; // graph_backwards()
-
-    graph_forwards = function (req, res) {
-        var depth = req.params.depth || 0;
-        var ids = getRequestIds(req);
-        if (!ids) {
-            return httpStatus(res, 400, 'Graph');
-        }
-        db.graph_forwards(ids, depth, function (error, nodes) {
-            if (error) {
-                return httpStatus(res, 500, 'Graph');
-            }
-            var response = getMultipleResponse(nodes);
-            if (response.fail) {
-                httpStatus(res, 404, 'Graph');
-            } else if (response.partial) {
-                httpStatus(res, 207, nodes);
-            } else {
-                httpStatus(res, 200, nodes); // Always send an array for graph
-            }
-        });
-    }; // graph_forwards()
-
-    /*
      * search()
      *
      * Method: GET
@@ -549,13 +456,6 @@ module.exports = function (app, routes) {
     app.get('/api/read/:id(*)', read);
     app.post('/api/read/', read);
     app.delete('/api/delete/', deleteNode);
-    app.get('/api/graph_forwards/:depth/:id(*)', graph_forwards);
-    app.post('/api/graph_forwards/:depth', graph_forwards);
-    app.get('/api/graph_backwards/:depth/:id(*)', graph_backwards);
-    app.post('/api/graph_backwards/:depth', graph_backwards);
-    // graph, retro-compatibility
-    app.get('/api/graph/:depth/:id(*)', graph);
-    app.post('/api/graph/:depth', graph);
 
     // Search operations
     app.get('/api/search/:query(*)', search);
@@ -568,9 +468,6 @@ module.exports = function (app, routes) {
         update: update,
         upsert: upsert,
         deleteNode: deleteNode,
-        graph_forwards: graph_forwards,
-        graph_backwards: graph_backwards,
-        graph: graph,
         search: search,
         search_one: search_one,
     });

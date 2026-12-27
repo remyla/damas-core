@@ -237,7 +237,7 @@ module.exports = function (conf) {
      */
 
     /**
-     * Explore a graph, specifying source(s) and following the directed links
+     * Explore a directed graph, specifying source(s) and following the links forwards
      * @param {Array} ids - A list of node identifiers to start from
      * @param {Integer} depth - number of maximum recursions, specify 0 for no limit
      * @param {Function} callback - function (err, result) to call
@@ -271,7 +271,7 @@ module.exports = function (conf) {
     }; // links()
 
     /**
-     * Explore a graph, specifying leaf(ves) following the directed links backwards
+     * Explore a directed graph, specifying leaf(ves) and following the links backwards
      * @param {Array} ids - A list of node identifiers to start from
      * @param {Integer} depth - number of maximum recursions, specify 0 for no limit
      * @param {Function} callback - function (err, result) to call
@@ -303,83 +303,6 @@ module.exports = function (conf) {
                 });
         });
     }; // links_r()
-
-    /**
-     * Retrieve the graph from the specified target nodes (follow the directed link backwards)
-     * @param {Array} ids - Array of node indexes
-     * @param {Integer} depth - number of maximum recursions, specify 0 for no limit
-     * @param {Function} callback - function (err, result) to call
-     */
-    this.graph = function (ids, depth, callback){
-        self.links_r(ids, depth, [], function (err, links) {
-            if (err || !links) {
-                callback(true);
-                return;
-            }
-            var n_ids = ids;
-            for (l in links) {
-                if (undefined != links[l].src_id) {
-                    if (0 > n_ids.indexOf(links[l].src_id)) {
-                        n_ids.push(links[l].src_id);
-                    }
-                }
-            }
-            self.read(n_ids, function (error, nodes) {
-                if (error || !nodes) {
-                    callback(true);
-                    return;
-                }
-                for (var l in links) {
-                    nodes.push(links[l]);
-                }
-                callback(false, nodes);
-            });
-        });
-    }; // graph()
-
-    this.graph_backwards = function (ids, depth, callback){
-        self.links_r(ids, depth, [], function (err, links) {
-            if (err || !links) {
-                callback(true);
-                return;
-            }
-            var n_ids = ids;
-            for (l in links) {
-                if (undefined != links[l].src_id) {
-                    if (0 > n_ids.indexOf(links[l].src_id)) {
-                        n_ids.push(links[l].src_id);
-                    }
-                }
-                n_ids.push(links[l]._id);
-            }
-            callback(false, n_ids);
-        });
-    }; // graph_backwards()
-
-    /**
-     * Retrieve the graph from the specified source nodes (follow the directed links)
-     * @param {Array} ids - Array of node indexes
-     * @param {Integer} depth - number of maximum recursions, specify 0 for no limit
-     * @param {Function} callback - function (err, result) to call
-     */
-    this.graph_forwards = function (ids, depth, callback){
-        self.links(ids, depth, [], function (err, links) {
-            if (err || !links) {
-                callback(true);
-                return;
-            }
-            var n_ids = ids;
-            for (l in links) {
-                if (undefined != links[l].tgt_id) {
-                    if (0 > n_ids.indexOf(links[l].tgt_id)) {
-                        n_ids.push(links[l].tgt_id);
-                    }
-                }
-                n_ids.push(links[l]._id);
-            }
-            callback(false, n_ids);
-        });
-    }; // graph_forwards()
 
     /*
      * MongoDB-specific functions
