@@ -74,7 +74,7 @@ if (module.parent) {
 }
 
 debug('Working in %s mode', app.get('env'));
-var socket = require('./events/socket');
+var socket = app.locals.extensions["socketio"];
 
 /*
  * Create a HTTP server
@@ -83,7 +83,7 @@ var http_port = process.env.HTTP_PORT || 8090;
 debug('Creating HTTP server on port %s', http_port);
 var http = require('http').createServer(app).listen(http_port, function () {
     debug('HTTP server listening on port %s', http_port);
-    socket.attach(http);
+    socket?.attach(http);
 });
 
 /*
@@ -98,7 +98,7 @@ if (conf.https.enable) {
         cert: fs.readFileSync(conf.https.cert).toString()
     }, app).listen(https_port, function () {
         debug('HTTPS server listening on port %s', https_port);
-        socket.attach(https);
+        socket?.attach(https);
     });
 }
 
@@ -109,6 +109,7 @@ process.on('SIGINT', stopall);
 process.on('SIGTERM', stopall);
 
 function stopall() {
+    socket?.close();
     debug('Closing HTTP server');
     http.close(function () {
         debug('HTTP server closed');
