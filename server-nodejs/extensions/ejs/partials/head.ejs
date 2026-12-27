@@ -8,10 +8,73 @@
 
 <script type="text/javascript">//<![CDATA[
 	document.addEventListener('DOMContentLoaded', function() {
-		document.querySelector('#server').innerHTML = window.location.host;
-		document.querySelector('#server_url').innerHTML = window.location.protocol+'//'+window.location.host;
-		damas.server = ""; // leave empty if this document is served by damas-core
+		//document.querySelector('#server').innerHTML = window.location.host;
+		//document.querySelector('#server_url').innerHTML = window.location.protocol+'//'+window.location.host;
+		//damas.server = ""; // leave empty if this document is served by damas-core
 	});
+
+	/* utils, after startup */
+	var snackTimeout = null;
+
+	snack = function ( message ) {
+		clearTimeout(snackTimeout);
+		let s = document.querySelector('#snackbar');
+		if (s) {
+			//s.classList.remove("show");
+			//s.style.bottom = 0;
+			//s.style.opacity = .5;
+			//s.classList.remove("show");
+			//s.classList.add("noanimation");
+			s.innerHTML = message;
+			s.classList.add("show");
+			snackTimeout = setTimeout(function(){ s.classList.remove("show"); }, 3000);
+			//s.classList.remove("noanimation");
+		}
+	}
 </script>
 <script type="text/javascript" src="/js/damas.js"></script>
 
+<script type="text/javascript" src="/node_modules/socket.io-client/dist/socket.io.min.js"></script>
+<script>
+  const url = location.protocol + '//' + location.host;
+  console.log(url);
+  const socket = io(url);
+
+socket.on("connect", () => {
+  console.log("connect "+socket.id);
+});
+socket.on("disconnect", () => {
+  console.log('disconnect');
+});
+
+socket.on("create", ( ids ) => {
+	console.log('create');
+	console.log(ids);
+	snack('create ' + ids);
+	showMessage('create', ids);
+});
+
+socket.on("update", ( ids ) => {
+	console.log('update');
+	console.log(ids);
+	snack('update ' + ids);
+	showMessage('update', ids);
+});
+
+socket.on("remove", ( ids ) => {
+	console.log('remove');
+	console.log(ids);
+	snack('remove ' + ids);
+	showMessage('remove', ids);
+});
+
+function showMessage(name, data) {
+    const output = document.getElementById("output");
+    const message = document.createElement("p");
+    message.textContent = name + "<br/>" + data;
+    output.appendChild(message);
+};
+
+</script>
+<div id="output">
+</div>
