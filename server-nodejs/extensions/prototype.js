@@ -29,7 +29,9 @@ module.exports = function (app) {
         db.read(prototypes_ids, function(error, prototypes){
             var associative = {};
             for(var i=0; i<prototypes.length; i++){
-                associative[prototypes[i]._id] = prototypes[i];
+                if (prototypes[i]) {
+                    associative[prototypes[i]._id] = prototypes[i];
+                }
             }
             for(var i=0; i<elements.length; i++){
                 if (elements[i]?.prototype) {
