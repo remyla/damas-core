@@ -1,7 +1,7 @@
 Extensions
 ==========
 
-The extensions give new behaviors to the damas-core nodejs-server like extending the API, managing user authentication, or permissions. This page gives a list of the extensions which are provided in this repository. The extensions are loaded at startup and are listed in the configuration file `conf.json`. They are loaded by order of appearance in that file. The extensions are defined using a simple format:
+The extensions give new behaviors to the damas-core nodejs-server like extending the API, managing user authentication, or permissions. This page gives a list of the extensions which are provided in this repository. The extensions are loaded at startup and are listed in the [configuration file](/server-nodejs/conf.json). They are loaded by order of appearance in that file. The extensions are defined using a simple format:
 ```json
 {
     "extensions": {
@@ -42,8 +42,8 @@ Here is a dummy extension example:
 Older extensions, less relevant but still functional 
 * [dam](#dam) - operations for DAM (not maintained since 2021)
 * [es6-polyfills](#es6-polyfills) - Polyfills for older systems
-* [nodemailer](#nodemailer) - Send emails using https://www.npmjs.com/package/nodemailer
-* [prefer_https](#prefer_https) - Redirect every HTTP queries to HTTPS
+* [nodemailer](#nodemailer) - Send emails
+* [prefer_https](#prefer_https) - Redirect HTTP queries to HTTPS
 * [user_setup](#user_setup) - Manage user password reset
 
 # Detailed description of extensions {#details}
@@ -206,6 +206,7 @@ Serve Markdown files as HTML, rendered using Marked and EJS. Resolves routes, RE
     "conf": {
         "template": "pages/markdown.ejs",
         "title": "%s - damas-core",
+        "unless": ["/api/", "/cli/damas", "/LICENSE"],
         "routes": {
             "/api/": "../",
             "/": "../"

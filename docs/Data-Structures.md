@@ -31,6 +31,8 @@ The mechanism is implemented on the server-side. The client-side is left untouch
 * affects the **/api/read** operation only (**create**, **update**, **upsert** and **delete** work as usual)
 * available as an extension that is agnostic from db used (no direct call to mongodb methods)
 
+> if the object pointed by a prototype key could not be found, then the returned object is the regular object without any inheritance applied (no error is raised)
+
 
 Defined in the [prototype extension](../server-nodejs/extensions/README.md#prototype).
 
@@ -75,6 +77,17 @@ The edges (the directed links between nodes) are objects as nodes, wearing key/v
     "tgt_id": "<targetnode_id>"
 }
 ```
+
+A multigraph edge, connected to the object `object_1` defined above, can be declared like this:
+
+```js
+{
+    "_id": "lnk_01MAY71J82F37MHW8303QP7X8W",
+    "src_id": "object_1",
+    "tgt_id": "object_1"
+}
+```
+This way, you can attach a loop edge to a node, which is included in the results when exploring graphs in both backwards and forwards directions.
 
 See the [graph extension](../server-nodejs/extensions/README.md#graph) for more details about the implementation and for the configuration available.
 

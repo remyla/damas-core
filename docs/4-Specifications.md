@@ -1,9 +1,9 @@
 Specifications
 ==============
 
-The damas-core clients and servers communicate using the [JSON data-interchange format](http://json.org) over [HTTP](https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol), with a REST architecture and basic CRUD operations. A damas-core server can provide additional operations defined in the [extensions](../server-nodejs/extensions/) that are [loaded at startup](1-Installation.md#configure).
+The damas-core clients and servers communicate using the [JSON data-interchange format](http://json.org) over [HTTP](https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol), with a REST architecture and CRUD operations. A damas-core server can provide additional operations defined in the [extensions](../server-nodejs/extensions/) that are [loaded at startup](1-Installation.md#configure).
 
-# Set of operations {#operations}
+# Set of HTTP operations {#operations}
 
 |PATH|METHOD|PARAMS|RESPONSE STATUS CODE|
 |---|-----|--|-|
@@ -29,12 +29,12 @@ The damas-core clients and servers communicate using the [JSON data-interchange 
 🧩 The JWT and graph operations are defined as [extensions](../server-nodejs/extensions/README.md)  
 ⚠️ Deprecated operation (see replacement in the operation's details)
 
-# Details {#details}
+# Details of Operations {#details}
 ## create {#create}
 Insert new element(s) in the database. The elements have an `_id` key being their unique string identifier in the database. This key can be specified during creation, but can't be updated afterwards without first deleting the element. If it is not provided, it will be set with a default unique identifier string. The server may add some other arbitrary keys (like `author`, `time`) at creation depending on its configuration. To create multiple elements you can provide an array of objects as input and also provide an array of strings as `_id` keys that will be unfolded at creation time.
 
 ### HTTP Requests
-* `POST` `/api/create/` `application/json` object or array of objects
+* **/api/create/** `POST` `application/json` object or array of objects
 
 ### HTTP Responses
 ```http
@@ -57,8 +57,8 @@ Insert new element(s) in the database. The elements have an `_id` key being thei
 Retrieve one or more elements giving their identifier(s). In addition to the GET method, a POST method is provided to avoid the limitation of the URL length.
 
 ### HTTP Requests
-* `GET` `/api/read/id1,id2`
-* `POST` `/api/read/` `application/json` identifier string or array of identifier strings
+* **/api/read/id1,id2** `GET`
+* **/api/read/** `POST` `application/json` identifier string or array of identifier strings
 
 > The HTTP headers are often limited by HTTP servers to a maximum size. NodeJS maximum header size is 80KB. The POST method is provided to avoid this limitation in order to read large numbers of identifiers.
 
@@ -78,7 +78,7 @@ Retrieve one or more elements giving their identifier(s). In addition to the GET
 Add, modify and remove keys on element(s) identified by their `_id` key. Keys are overwritten if they exist on the server. Specifying `null` as value removes the key. Unspecified keys are left untouched on the server. Providing an array of objects or an array of identifiers modify multiple elements with one request.
 
 ### HTTP Requests
-* `PUT` `/api/update/` `application/json` object or array of objects
+* **/api/update/** `PUT` `application/json` object or array of objects
 
 ### HTTP Responses
 ```http
@@ -96,7 +96,7 @@ Add, modify and remove keys on element(s) identified by their `_id` key. Keys ar
 Create or modify existing element(s). The input can be a single object, an array, and can use arrays for `_id` keys (similar to update). If the element is not found in the database, it is created.
 
 ### HTTP Requests
-* `POST` `/api/upsert/` `application/json` object or array of objects
+* **/api/upsert/** `POST` `application/json` object or array of objects
 
 ### HTTP Responses
 ```http
@@ -111,7 +111,7 @@ Create or modify existing element(s). The input can be a single object, an array
 Permanently remove one or more elements from the database specifying their identifier(s).
 
 ### HTTP Requests
-* `DELETE` `/api/delete/` `application/json` identifier string or array of identifier strings
+* **/api/delete/** `DELETE` `application/json` identifier string or array of identifier strings
 
 ### HTTP Responses
 ```http
@@ -129,8 +129,8 @@ Deprecated. Use the equivalent operation [`graph_backwards`](#graph_backwards) b
 Recursively get all source nodes and edges connected to the specified node
 
 ### HTTP Requests
-* `GET` `/api/graph_backwards/<depth>/<id1,id2>`
-* `POST` `/api/graph_backwards/<depth>` `application/json` identifier string or array of identifier strings
+* **/api/graph_backwards/_depth_/id1,id2** `GET`
+* **/api/graph_backwards/_depth_/** `POST` `application/json` identifier string or array of identifier strings
 
 > The HTTP headers are often limited by HTTP servers to a maximum size. NodeJS maximum header size is 80KB. The POST method is provided to avoid this limitation in order to read large numbers of identifiers.
 
@@ -148,8 +148,8 @@ Recursively get all source nodes and edges connected to the specified node
 Recursively get all target nodes and edges connected to the specified node
 
 ### HTTP Requests
-* `GET` `/api/graph_forwards/<depth>/<id1,id2>`
-* `POST` `/api/graph_forwards/<depth>` `application/json` identifier string or array of identifier strings
+* **/api/graph_forwards/*depth*/*id1*,*id2*** `GET`
+* **/api/graph_forwards/*depth*** `POST` `application/json` identifier string or array of identifier strings
 
 > The HTTP headers are often limited by HTTP servers to a maximum size. NodeJS maximum header size is 80KB. The POST method is provided to avoid this limitation in order to read large numbers of identifiers.
 ### HTTP Responses
@@ -165,7 +165,7 @@ Recursively get all target nodes and edges connected to the specified node
 ## search_one {#search_one}
 
 ### HTTP Requests
-* `GET` `/api/search_one/` `query`
+* **/api/search_one/*query*** `GET`
 
 ### HTTP Responses
 ```http
@@ -177,7 +177,7 @@ Recursively get all target nodes and edges connected to the specified node
 
 ## search_mongo {#search_mongo}
 ### HTTP Requests
-* `POST` `/api/search_mongo` `application/json` `query` `sort` `limit` `skip`
+* **/api/search_mongo** `POST` `application/json` `query` `sort` `limit` `skip`
 ### HTTP Responses
 ```http
 200 OK                    application/json (array of string identifiers)
@@ -187,9 +187,9 @@ Recursively get all target nodes and edges connected to the specified node
 ```
 
 ## createToken {#createToken}
-Request a new authentication token from the server, while being already authenticated, specifying a lifespan (see [ms package](https://npmjs.com/package/ms) time format), 0 for an unlimited lifespan.
+Request a new authentication token from the server, while being already authenticated, specifying a lifespan (see [ms package ⤴️](https://npmjs.com/package/ms) time format), 0 for an unlimited lifespan.
 ### HTTP Requests
-* `POST` `/api/createToken/` `application/json` `expiresIn`
+* **/api/createToken/** `POST` `application/json` `expiresIn`
 ### HTTP Responses
 ```http
 200 OK application/json (string) the newly generated token
@@ -199,7 +199,7 @@ Request a new authentication token from the server, while being already authenti
 Request a token from the server, providing a username and password
 
 ### HTTP Requests
-* `POST` `/api/signIn/` `application/x-www-form-urlencoded` `username` `password` `lifespan`
+* **/api/signIn/** `POST` `application/x-www-form-urlencoded` `username` `password` `lifespan`
 
 ### HTTP Responses
 ```http
@@ -213,7 +213,7 @@ Request a token from the server, providing a username and password
 Check if the user has a token
 
 ### HTTP Requests
-* `GET` `/api/verify/`
+* **/api/verify/** `GET`
 
 ### HTTP Responses
 ```http

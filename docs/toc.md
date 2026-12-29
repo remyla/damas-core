@@ -99,7 +99,7 @@
 * [CLI](/cli/)
   * [Manual page ](/cli/#man)
 * [Changelog](/CHANGELOG)
-  * [2026-xx-xx v2.6.3 ](/CHANGELOG#v2-6-3)
+  * [2026-12-28 v2.6.3 ](/CHANGELOG#v2-6-3)
   * [2026-04-20 v2.6.2 ](/CHANGELOG#v2-6-2)
   * [2025-12-29 v2.6.1 ](/CHANGELOG#v2-6-1)
   * [2024-12-21 v2.6 ](/CHANGELOG#v2-6)

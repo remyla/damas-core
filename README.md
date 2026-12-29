@@ -8,7 +8,7 @@ damas-core is a web service component programmed in NodeJS. Its main features ar
 * [event API](docs/Event-API.md)
 * [Server extensions](server-nodejs/extensions/)
 
-[CHANGELOG](CHANGELOG.md) [Specification of HTTP Operations](docs/4-Specifications.md)
+[CHANGELOG](CHANGELOG.md) [Specification](docs/4-Specifications.md)
 
 # Usage {#usage}
 ## Run a new server {#install}
@@ -84,7 +84,7 @@ Quentin Villecroze
 See [Contributing](docs/Contributing.md) for coding conventions and unit testing.
 
 # Context {#context}
-`damas` is originaly created by [PRIMCODE](http://primcode.com) to support the production of 3D animated feature films and TV series as a digital asset manager and a universal meta data indexer (to index files, tasks, users etc) and its core was released as libre software in 2015 under the GNU GPLv3 license. Here is a chronology of some animated movies and TV series which used it:
+`damas` is originaly created by [PRIMCODE](http://primcode.com) to support the production of 3D animated feature films and TV series as a digital asset manager and as a meta data indexer (to index files, tasks, users etc) and its core was released as libre software in 2015 under the GNU GPLv3 license. Here is a chronology of some animated movies and TV series which used it during production:
 - Igor - 2008 - [IMDb⤴](https://www.imdb.com/title/tt0465502/) [Wikipedia⤴](https://en.wikipedia.org/wiki/Igor_(film))
 - Tatonka - 2010-2011 [IMDb⤴](https://www.imdb.com/title/tt4446740/) [Wikipedia⤴](https://en.wikipedia.org/wiki/Tales_of_Tatonka)
 - A Monster in Paris - 2011 - [IMDb⤴](https://www.imdb.com/title/tt0961097/) [Wikipedia⤴](https://en.wikipedia.org/wiki/A_Monster_in_Paris)

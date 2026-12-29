@@ -1,7 +1,7 @@
 Installation
 ============
 
-This page explains how to install a new server. If you need to connect to an existing server, you can directly read the [Connect Guide](2-Connect).
+This page explains how to install a new server. If you need to connect to an existing running server, you can directly read the [Connect Guide](2-Connect).
 
 # Run using Docker {#docker}
 
@@ -19,7 +19,7 @@ docker compose rm
 ```
 
 
-The runtime docker server directory structure looks like this:
+A damas-core docker server runtime directory structure looks like this:
 ```
  ├── db/          mongo data storing json
  ├── extensions/  additional server extensions
@@ -59,7 +59,7 @@ set DEBUG=* & node .
 ```
 
 # Configure {#configure}
-The server reads its configuration from `docker/damas.json` or `server-nodejs/conf.json` depending on the chosen installation described above. You can edit it according to your needs:
+The server reads its configuration from, depending on the chosen installation described above, `server-nodejs/conf.json` or `docker/damas.json`. You can edit it according to your needs:
 
 ```json
 {

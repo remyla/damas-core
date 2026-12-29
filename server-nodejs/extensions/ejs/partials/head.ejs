@@ -46,21 +46,21 @@ socket.on("disconnect", () => {
 });
 
 socket.on("create", ( ids ) => {
-	console.log('create');
+	console.log('socket received create event:');
 	console.log(ids);
 	snack('create ' + ids);
 	//showMessage('create', ids);
 });
 
 socket.on("update", ( ids ) => {
-	console.log('update');
+	console.log('socket received update event:');
 	console.log(ids);
 	snack('update ' + ids);
 	//showMessage('update', ids);
 });
 
 socket.on("remove", ( ids ) => {
-	console.log('remove');
+	console.log('socket received remove event:');
 	console.log(ids);
 	snack('remove ' + ids);
 	//showMessage('remove', ids);

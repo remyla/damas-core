@@ -1,6 +1,6 @@
 {
-  "name": "damas-nodejs",
-  "version": "0.0.1",
+  "name": "damas-core",
+  "version": "2.6.3",
   "private": true,
   "description": "Damas server implemented in NodeJS",
   "main": "index.js",

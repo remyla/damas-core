@@ -18,7 +18,7 @@
 
 services:
     damas:
-        image: primcode/damas-core:2.6.2
+        image: primcode/damas-core:2.6.3
         container_name: damas-core
         volumes:
             - ./damas.json:/damas-core/server-nodejs/conf.json
